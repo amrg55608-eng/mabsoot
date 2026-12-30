@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المفضلة | Mabsoot للهدايا</title>
+  <script>
+    (function () {
+      try {
+        var lang = localStorage.getItem('mabsoot_lang') === 'en' ? 'en' : 'ar';
+        var theme = localStorage.getItem('mabsoot_theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top" data-page="wishlist">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Mabsoot">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1" />
+            <path d="M12 8v13" />
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+          </svg>
+        </span>
+        <span class="brand-word">Mabsoot<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="index.html" data-nav-page="home" data-i18n="navHome">الرئيسية</a>
+        <a href="shop.html" data-nav-page="shop" data-i18n="navShop">المتجر</a>
+        <a href="occasions.html" data-nav-page="occasions" data-i18n="navOccasions">المناسبات</a>
+        <a href="finder.html" data-nav-page="finder" data-i18n="navFinder">أفكار هدايا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="langToggle" aria-label="Switch Language">
+          <span id="langToggleText">EN</span>
+        </button>
+
+        <button type="button" class="icon-pill" id="themeToggle" aria-label="Toggle Theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+
+        <a href="wishlist.html" class="icon-pill wish-trigger" data-nav-page="wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge badge-soft hidden" id="wishCountBadge">0</span>
+        </a>
+
+        <a href="orders.html" class="icon-pill orders-trigger" data-nav-page="orders" aria-label="My Orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M16 13H8M16 17H8" />
+          </svg>
+          <span class="desktop-label" data-i18n="navOrders">طلباتي</span>
+          <span class="badge badge-soft hidden" id="ordersCountBadge">0</span>
+        </a>
+
+        <button type="button" class="btn-3d btn-primary cart-trigger" id="openCartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="desktop-label" data-i18n="cartLabel">السلة</span>
+          <span class="badge badge-gold" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome">الرئيسية</a>
+          <span class="breadcrumb-sep">/</span>
+          <span data-i18n="wishTitle">المفضلة</span>
+        </nav>
+        <div class="page-hero-inner">
+          <div>
+            <h1 class="page-hero-title" data-i18n="wishTitle">المفضلة</h1>
+            <p class="page-hero-desc" data-i18n="wishPageDesc">كل الهدايا اللي عجبتك وحفظتها للرجوع ليها في أي وقت.</p>
+          </div>
+          <span class="count-pill" id="wishlistPageCount">0 محفوظة</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="products-grid" id="wishlistPageGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-watermark" aria-hidden="true">MABSOOT</div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M12 8v13" />
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+              </svg>
+            </span>
+            <span class="brand-word">Mabsoot<span class="brand-dot">.</span></span>
+          </a>
+          <p data-i18n="footerTagline">متجر هدايا مختار بعناية لعيد الحب والكريسماس وكل المناسبات السعيدة، مع تغليف أنيق وكارت إهداء وتوصيل مفاجأة بدون سعر.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerLinksTitle">روابط سريعة</h4>
+          <a href="index.html" data-i18n="navHome">الرئيسية</a>
+          <a href="shop.html" data-i18n="navShop">المتجر</a>
+          <a href="occasions.html" data-i18n="navOccasions">المناسبات</a>
+          <a href="finder.html" data-i18n="navFinder">أفكار هدايا</a>
+          <a href="wishlist.html" data-i18n="wishTitle">المفضلة</a>
+          <a href="orders.html" data-i18n="navOrders">طلباتي</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerContactTitle">التواصل والطلب</h4>
+          <a href="https://wa.me/201287153133" target="_blank" rel="noopener noreferrer" dir="ltr" class="footer-contact-link">01287153133</a>
+          <span class="footer-muted" data-i18n="footerWaLabel">واتساب للطلبات المباشرة</span>
+          <span class="footer-muted" data-i18n="footerPayments">عند الاستلام • إنستاباي • فودافون كاش</span>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerHoursTitle">مواعيد العمل</h4>
+          <span class="footer-strong" data-i18n="footerHoursVal">يومياً من 9 صباحاً إلى 8 مساءً</span>
+          <span class="footer-muted" data-i18n="footerHoursNote">تجهيز فوري لطلبات نفس اليوم</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 مبسوط Mabsoot. جميع الحقوق محفوظة.</span>
+        <button type="button" class="back-top" id="backToTopBtn">
+          <span data-i18n="backToTop">العودة للأعلى</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html" class="mnav-item" data-nav-page="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+      <span data-i18n="navHome">الرئيسية</span>
+    </a>
+    <a href="shop.html" class="mnav-item" data-nav-page="shop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18M16 10a4 4 0 0 1-8 0" /></svg>
+      <span data-i18n="navShop">المتجر</span>
+    </a>
+    <a href="occasions.html" class="mnav-item" data-nav-page="occasions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+      <span data-i18n="navOccasions">المناسبات</span>
+    </a>
+    <a href="orders.html" class="mnav-item" data-nav-page="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg>
+      <span class="mnav-badge hidden" id="mobileOrdersBadge">0</span>
+      <span data-i18n="navOrders">طلباتي</span>
+    </a>
+    <button type="button" class="mnav-item" id="mobileCartBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
+      <span class="mnav-badge" id="mobileCartBadge">0</span>
+      <span data-i18n="cartLabel">السلة</span>
+    </button>
+  </nav>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay hidden" id="productModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-product">
+      <button type="button" class="modal-close" id="productModalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Gift Cart">
+    <div class="drawer-header">
+      <div>
+        <h3 data-i18n="cartTitle">سلة الهدايا</h3>
+        <span class="drawer-sub" id="cartHeaderSubtitle">0 عناصر في السلة</span>
+      </div>
+      <button type="button" class="circle-btn" id="cartCloseBtn" aria-label="Close Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <form class="checkout-form hidden" id="cartCheckoutForm">
+        <h4 class="checkout-heading" data-i18n="checkoutHeading">بيانات الطلب والتوصيل</h4>
+        <div class="surprise-addr-hint hidden" id="surpriseAddrHint" data-i18n="surpriseAddrHint">لديك هدية بخيار المفاجأة: اكتب عنوان التوصيل الخاص بالمستلم.</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="custName" data-i18n="lblCustName">الاسم بالكامل *</label>
+            <input type="text" id="custName" required data-i18n-placeholder="phCustName" placeholder="اكتب اسمك" />
+          </div>
+          <div class="field">
+            <label for="custPhone" data-i18n="lblCustPhone">رقم الموبايل *</label>
+            <input type="tel" id="custPhone" dir="ltr" required pattern="^01[0125][0-9]{8}$" title="أدخل رقم موبايل مصري صحيح مكون من 11 رقم" placeholder="01xxxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="custAddress" data-i18n="lblCustAddress">عنوان التوصيل بالتفصيل *</label>
+          <textarea id="custAddress" rows="2" required data-i18n-placeholder="phCustAddress" placeholder="المحافظة، المنطقة، الشارع، العمارة، الدور..."></textarea>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lblPaymentMethod">طريقة الدفع</label>
+          <div class="payment-options" id="paymentOptions">
+            <label class="pay-card active">
+              <input type="radio" name="paymentMethod" value="cod" checked />
+              <span data-i18n="payCod">عند الاستلام</span>
+            </label>
+            <label class="pay-card">
+              <input type="radio" name="paymentMethod" value="instapay" />
+              <span data-i18n="payInstapay">إنستاباي</span>
+            </label>
+            <label class="pay-card">
+              <input type="radio" name="paymentMethod" value="vodafone" />
+              <span data-i18n="payVodafone">فودافون كاش</span>
+            </label>
+          </div>
+          <div class="pay-transfer-box hidden" id="paymentTransferInfo">
+            <p id="paymentTransferNote"></p>
+            <div class="transfer-num-row">
+              <strong id="paymentNumText" dir="ltr">01287153133</strong>
+              <button type="button" class="copy-mini-btn" id="copyPayNumBtn" data-i18n="copyBtn">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="custNotes" data-i18n="lblNotes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="custNotes" rows="2" data-i18n-placeholder="phNotes" placeholder="مثال: رن قبل الوصول بربع ساعة"></textarea>
+        </div>
+
+        <div class="cart-summary" id="cartSummary"></div>
+
+        <button type="submit" class="btn-3d btn-whatsapp btn-full btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+          <span data-i18n="sendWaOrderBtn">تأكيد وإرسال الطلب عبر واتساب</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- WhatsApp Preview Modal -->
+  <div class="modal-overlay hidden" id="waPreviewModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-narrow">
+      <button type="button" class="modal-close" id="waModalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+      <div class="wa-modal-head">
+        <span class="wa-success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+        </span>
+        <h3 data-i18n="waModalTitle">تم تجهيز طلبك بنجاح</h3>
+        <p><span data-i18n="waModalDesc">تم حفظ الطلب في صفحة طلباتي. راجع نص رسالة الواتساب واضغط إرسال.</span> <a href="orders.html" class="wa-orders-link" data-i18n="goToOrdersLink">عرض صفحة طلباتي</a></p>
+      </div>
+      <pre class="wa-preview-box" id="waMessagePreview"></pre>
+      <div class="wa-modal-actions">
+        <button type="button" class="btn-3d btn-outline" id="waCopyBtn" data-i18n="copyMsgBtn">نسخ الرسالة</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-3d btn-whatsapp" id="waSendLink" data-i18n="openWaBtn">فتح واتساب وإرسال</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
